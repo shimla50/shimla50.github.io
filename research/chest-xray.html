@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rare and unseen chest X-ray findings · Shimla Aktar</title>
+  <meta name="description" content="A controlled factorial study on the NIH-CXR-LT benchmark: which pipeline choices really help with rare and unseen chest X-ray findings?">
+  <meta name="author" content="Shimla Aktar">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shimla Aktar">
+  <meta property="og:title" content="Rare and unseen chest X-ray findings · Shimla Aktar">
+  <meta property="og:description" content="A controlled factorial study on the NIH-CXR-LT benchmark: which pipeline choices really help with rare and unseen chest X-ray findings?">
+  <meta property="og:url" content="https://shimla50.github.io/research/chest-xray.html">
+  <meta property="og:image" content="https://shimla50.github.io/assets/profile.jpg">
+  <meta property="og:image:alt" content="Portrait of Shimla Aktar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B4C7E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='700' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="../index.html">Shimla Aktar</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html" aria-current="page">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="detail-head">
+      <p class="crumbs"><a href="../research.html">Research</a> / Rare and unseen chest X-ray findings</p>
+      <span class="badge">In preparation (target: MIDL 2027)</span>
+      <h1>Evidence-Based Design Choices for Rare and Unseen Chest Radiograph Findings: A Controlled Factorial Study</h1>
+      <p class="meta">Conference paper in preparation · Target: MIDL 2027 · November 2026 – present</p>
+      <ul class="tags" aria-label="Tags"><li>Chest X-ray</li><li>Long-tail learning</li><li>Zero-shot</li><li>CLIP / BiomedCLIP</li><li>Calibration</li><li>Fairness</li></ul>
+    </section>
+
+    <div class="detail">
+      <article>
+        <section>
+          <h2>The question</h2>
+          <p>Chest X-ray datasets have a long tail: a few findings are common, and many are rare. Some findings never appear in training at all. I want to know which pipeline choices really help with these rare and unseen findings.</p>
+        </section>
+        <section>
+          <h2>Design</h2>
+          <ul>
+            <li>A controlled factorial study on the NIH-CXR-LT benchmark (112,120 images, 20 classes)</li>
+            <li>Frozen encoders: ResNet50, DenseNet121, DINOv2, TorchXRayVision, CLIP, BiomedCLIP</li>
+            <li>5 long-tail losses × 3 seeds</li>
+            <li>Zero-shot recognition of 6 unseen classes with prompt ensembles and label-free calibration</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Evaluation</h2>
+          <p>Patient-level bootstrap confidence intervals, plus subgroup analysis by sex, age and X-ray view.</p>
+        </section>
+      </article>
+      <aside class="facts" aria-label="Project facts">
+        <dl>
+          <div><dt>Type</dt><dd>Conference paper</dd></div>
+          <div><dt>Target</dt><dd>MIDL 2027</dd></div>
+          <div><dt>Period</dt><dd>November 2026 – present</dd></div>
+          <div><dt>Status</dt><dd>In preparation <span class="todo">update status after submission</span></dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <nav class="pager" aria-label="More research">
+      <a href="breast-ultrasound.html">← Breast ultrasound across hospitals</a>
+      <a href="vae-music.html">VAE clustering of hybrid-language music →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="mailto:shimlasnigdha@gmail.com">shimlasnigdha@gmail.com</a>
+        <a href="https://www.linkedin.com/in/shimla-aktar-5a1946367">LinkedIn</a>
+        <a href="https://github.com/shimla50">GitHub</a>
+      </div>
+      <span>Shimla Aktar · Dhaka, Bangladesh · Last updated: December 2026</span>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

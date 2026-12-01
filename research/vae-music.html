@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VAE clustering of hybrid-language music · Shimla Aktar</title>
+  <meta name="description" content="A VAE pipeline that groups English and Bangla songs by genre using audio and lyrics together.">
+  <meta name="author" content="Shimla Aktar">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shimla Aktar">
+  <meta property="og:title" content="VAE clustering of hybrid-language music · Shimla Aktar">
+  <meta property="og:description" content="A VAE pipeline that groups English and Bangla songs by genre using audio and lyrics together.">
+  <meta property="og:url" content="https://shimla50.github.io/research/vae-music.html">
+  <meta property="og:image" content="https://shimla50.github.io/assets/profile.jpg">
+  <meta property="og:image:alt" content="Portrait of Shimla Aktar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B4C7E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='700' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="../index.html">Shimla Aktar</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html" aria-current="page">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="detail-head">
+      <p class="crumbs"><a href="../research.html">Research</a> / VAE clustering of hybrid-language music</p>
+      <span class="badge">Ongoing (toward publication)</span>
+      <h1>Variational Autoencoder Clustering of Hybrid-Language Music</h1>
+      <p class="meta">Started as a solo CSE425 (Neural Networks) project, Fall 2025 · Now extended toward publication · Advisor: Moin Mostakim, Senior Lecturer, BRAC University</p>
+      <ul class="tags" aria-label="Tags"><li>VAE</li><li>Conditional VAE</li><li>Clustering</li><li>Audio</li><li>Lyrics</li><li>Multimodal learning</li></ul>
+    </section>
+
+    <div class="detail">
+      <article>
+        <section>
+          <h2>What I built</h2>
+          <p>The project grew in three stages:</p>
+          <ol>
+            <li><strong>Lyrics only:</strong> a VAE on TF-IDF features of English and Bangla lyrics (1,577 songs), clustered with K-Means. PCA did better here, because TF-IDF already separates the two languages and a VAE trained only for reconstruction does not keep that structure. I reported this honestly instead of hiding it.</li>
+            <li><strong>Audio:</strong> a convolutional VAE on MFCC audio features. Its clusters were clearer than plain K-Means on the raw features (silhouette 0.35 vs 0.18).</li>
+            <li><strong>Audio + lyrics + genre:</strong> a conditional VAE (CVAE) that fuses all three. On 10 genres it reached NMI 0.19, against about 0.12 for PCA, autoencoder and raw-feature baselines. Some clusters still mix Classical and Jazz.</li>
+          </ol>
+          <p>Data: Jamendo lyrics and Jamendo audio with genre labels. Evaluation: silhouette, ARI, NMI, purity, t-SNE/UMAP plots and reconstruction-error analysis.</p>
+        </section>
+        <section>
+          <h2>Now</h2>
+          <ul>
+            <li>An audio-only baseline on GTZAN (running)</li>
+            <li>A planned audio + lyrics + metadata extension on Music4All</li>
+          </ul>
+        </section>
+      </article>
+      <aside class="facts" aria-label="Project facts">
+        <dl>
+          <div><dt>Origin</dt><dd>Solo CSE425 (Neural Networks) project, Fall 2025</dd></div>
+          <div><dt>Now</dt><dd>Extended toward publication</dd></div>
+          <div><dt>Advisor</dt><dd>Moin Mostakim, Senior Lecturer, BRAC University</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/shimla50/VAE_Music_Clustering">github.com/shimla50/VAE_Music_Clustering</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <nav class="pager" aria-label="More research">
+      <a href="chest-xray.html">← Rare and unseen chest X-ray findings</a>
+      <a href="../research.html">All research →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="mailto:shimlasnigdha@gmail.com">shimlasnigdha@gmail.com</a>
+        <a href="https://www.linkedin.com/in/shimla-aktar-5a1946367">LinkedIn</a>
+        <a href="https://github.com/shimla50">GitHub</a>
+      </div>
+      <span>Shimla Aktar · Dhaka, Bangladesh · Last updated: December 2026</span>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

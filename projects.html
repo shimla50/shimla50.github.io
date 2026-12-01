@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Shimla Aktar</title>
+  <meta name="description" content="Course and software projects by Shimla Aktar: pet segmentation with U-Net, MediFind (Laravel), CheckInn (MERN), a 3D OpenGL game, a PHP/MySQL web app and 8086 Assembly.">
+  <meta name="author" content="Shimla Aktar">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shimla Aktar">
+  <meta property="og:title" content="Projects · Shimla Aktar">
+  <meta property="og:description" content="Course and software projects by Shimla Aktar: pet segmentation with U-Net, MediFind (Laravel), CheckInn (MERN), a 3D OpenGL game, a PHP/MySQL web app and 8086 Assembly.">
+  <meta property="og:url" content="https://shimla50.github.io/projects.html">
+  <meta property="og:image" content="https://shimla50.github.io/assets/profile.jpg">
+  <meta property="og:image:alt" content="Portrait of Shimla Aktar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B4C7E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='700' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="index.html">Shimla Aktar</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="page-head">
+      <h1>Projects</h1>
+      <p class="lead">Course and software projects.</p>
+    </section>
+
+    <section class="grid one" aria-label="Projects">
+      <article class="card">
+        <h2>Joint Pet Segmentation and Breed Classification</h2>
+        <p class="meta">CSE428 Image Processing · Summer 2026 · Team of two (Shimla Aktar, Humaira Siddiqa)</p>
+        <p>One network segments the pet from the background and classifies its breed (37 classes) at the same time. We compared a Base U-Net and an Attention U-Net, each with a classification head on the encoder, on the Oxford-IIIT Pet dataset (7,390 images; 70/15/15 split stratified by breed).</p>
+        <ul><li>Segmentation worked well: test Dice 0.887 (Base U-Net) and 0.875 (Attention U-Net). Attention gates did not improve segmentation here.</li><li>Breed classification was the weak part for the joint models trained from scratch (test accuracy 35–41%). The Attention U-Net classified better.</li><li>ImageNet-pretrained classifiers did much better: DenseNet121 reached 91.8% test accuracy, ahead of EfficientNet-B0 (88.4%) and MobileNetV3-Small (78.9%).</li></ul>
+        <ul class="tags" aria-label="Tags"><li>PyTorch</li><li>U-Net</li><li>Attention U-Net</li><li>Multi-task learning</li></ul>
+        <p class="more"><a href="https://github.com/shimla50/cse428-pet-unet">View on GitHub →</a></p>
+      </article>
+      <article class="card">
+        <span class="badge">Ongoing group project</span>
+        <h2>MediFind – Pharmacy Locator and Medicine Availability System</h2>
+        <p class="meta">CSE471 System Analysis and Design · Group 04 · November 2026 – present · GitHub repo is private</p>
+        <p>A Laravel + MySQL web app that helps people in Bangladesh find which nearby pharmacy has the medicines they need, see the pharmacy on a map and get a route to it.</p>
+        <p><strong>My part:</strong></p>
+        <ul><li>Designed the full database: 28 migrations covering pharmacies, branches, opening hours, medicines and generics, inventory batches, stock movements, pickup requests and reservations, and notifications, plus seed data and a MySQL schema export</li><li>Wrote Eloquent models for all MediFind tables</li><li>Built the pharmacy location and route finder: address geocoding with OpenStreetMap Nominatim, driving routes with OpenRouteService, and a Leaflet map</li><li>Built the pharmacy branch map that marks verified and unverified locations</li><li>Added rate limiting on the route API and PHPUnit tests for the route service and map page</li></ul>
+        <ul class="tags" aria-label="Tags"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Leaflet</li><li>OpenStreetMap</li><li>REST API</li><li>PHPUnit</li></ul>
+      </article>
+      <article class="card">
+        <h2>CheckInn – Hotel Management System</h2>
+        <p class="meta">CSE470 Software Engineering · Fall 2025</p>
+        <p>A full-stack MERN hotel management system (MongoDB, Express, React 18 with Vite, Node.js) with an MVC backend and three roles: admin, staff and customer.</p>
+        <ul><li>Customers search rooms, book, modify or cancel bookings, pay and leave feedback</li><li>Staff approve bookings, handle check-in and check-out, and record service usage</li><li>Invoices are generated at checkout (room + services); payments by cash, card or online</li><li>Admin reports: revenue (daily, weekly, monthly), occupancy and top services</li><li>Email notifications with Nodemailer: booking confirmations, check-in reminders, promotions</li><li>Security: JWT access and refresh tokens, bcrypt password hashing, password reset, rate limiting and input validation; backup and seed scripts</li></ul>
+        <ul class="tags" aria-label="Tags"><li>MERN</li><li>React</li><li>Node.js</li><li>MongoDB</li><li>JWT</li><li>REST API</li><li>Role-based access</li></ul>
+        <p class="more"><a href="https://github.com/shimla50/CheckInn-A-Hotel-Management-System">View on GitHub →</a></p>
+      </article>
+      <article class="card">
+        <h2>HighwayRush – 3D Highway Racing Game</h2>
+        <p class="meta">CSE423 Computer Graphics · Spring 2026</p>
+        <p>A 3D racing game in Python with PyOpenGL/GLUT. It has AABB collision detection, near-miss scoring, collectible orbs, explosion effects, a day/night sky, camera switching and a saved high score.</p>
+        <ul class="tags" aria-label="Tags"><li>Python</li><li>PyOpenGL</li><li>Computer graphics</li></ul>
+        <p class="more"><a href="https://github.com/shimla50/HighwayRush">View on GitHub →</a></p>
+      </article>
+      <article class="card">
+        <h2>Starlight Sip – Café Management System</h2>
+        <p class="meta">CSE370 Database Systems · Spring 2025</p>
+        <p>A PHP/MySQL web app with customer accounts, menu and cart ordering, table reservations, events, reviews, complaints and item recommendations, plus an admin panel.</p>
+        <ul class="tags" aria-label="Tags"><li>PHP</li><li>MySQL</li><li>Web development</li></ul>
+        <p class="more"><a href="https://github.com/shimla50/Starlight_Sip">View on GitHub →</a></p>
+      </article>
+      <article class="card">
+        <h2>Smart Task Planner</h2>
+        <p class="meta">CSE341 Microprocessors · Spring 2026</p>
+        <p>A menu-driven task manager in 8086 Assembly (DOS INT 21h, EMU8086). You can add, update, search by ID, sort by priority, filter, mark complete, delete and undo a delete.</p>
+        <ul class="tags" aria-label="Tags"><li>8086 Assembly</li><li>Low-level programming</li></ul>
+        <p class="more"><a href="https://github.com/shimla50/Smart-Task-Planner-8086">View on GitHub →</a></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="mailto:shimlasnigdha@gmail.com">shimlasnigdha@gmail.com</a>
+        <a href="https://www.linkedin.com/in/shimla-aktar-5a1946367">LinkedIn</a>
+        <a href="https://github.com/shimla50">GitHub</a>
+      </div>
+      <span>Shimla Aktar · Dhaka, Bangladesh · Last updated: December 2026</span>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
