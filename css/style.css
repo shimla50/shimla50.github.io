@@ -123,7 +123,7 @@ a.card:hover{color:var(--ink);border-color:var(--accent);box-shadow:0 10px 26px 
 @media(max-width:860px){.detail{grid-template-columns:1fr;gap:28px}.facts{position:static}}
 
 /* Publications */
-.pubs{display:grid;gap:16px;padding:0 0 24px;list-style:none;counter-reset:pub}
+.pubs{display:grid;gap:16px;padding:0 0 72px;list-style:none;counter-reset:pub}
 .pubs li{counter-increment:pub;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-content:start}
 .pubs li::before{content:counter(pub) ".";grid-row:span 3;color:var(--muted);font-family:var(--serif);font-size:19px;line-height:1.45}
 .pubs li>*{grid-column:2}
