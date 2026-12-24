@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shimla Aktar · Medical image analysis and machine learning</title>
-  <meta name="description" content="Shimla Aktar: CSE undergraduate at BRAC University · Medical image analysis · Neuroimaging and machine learning for mental health. Applying for MSc/PhD programs for Fall 2027.">
+  <meta name="description" content="Shimla Aktar: CSE undergraduate at BRAC University · Medical image analysis · Neuroimaging and machine learning for mental health. Prospective MSc/PhD student.">
   <meta name="author" content="Shimla Aktar">
   <link rel="canonical" href="https://shimla50.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shimla Aktar">
   <meta property="og:title" content="Shimla Aktar · Medical image analysis and machine learning">
-  <meta property="og:description" content="Shimla Aktar: CSE undergraduate at BRAC University · Medical image analysis · Neuroimaging and machine learning for mental health. Applying for MSc/PhD programs for Fall 2027.">
+  <meta property="og:description" content="Shimla Aktar: CSE undergraduate at BRAC University · Medical image analysis · Neuroimaging and machine learning for mental health. Prospective MSc/PhD student.">
   <meta property="og:url" content="https://shimla50.github.io/">
-  <meta property="og:image" content="https://shimla50.github.io/assets/og-image.png">
+  <meta property="og:image" content="https://shimla50.github.io/assets/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Shimla Aktar · Medical image analysis and machine learning">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shimla Aktar · Medical image analysis and machine learning">
-  <meta name="twitter:description" content="Shimla Aktar: CSE undergraduate at BRAC University · Medical image analysis · Neuroimaging and machine learning for mental health. Applying for MSc/PhD programs for Fall 2027.">
-  <meta name="twitter:image" content="https://shimla50.github.io/assets/og-image.png">
+  <meta name="twitter:description" content="Shimla Aktar: CSE undergraduate at BRAC University · Medical image analysis · Neuroimaging and machine learning for mental health. Prospective MSc/PhD student.">
+  <meta name="twitter:image" content="https://shimla50.github.io/assets/og-image.png?v=2">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B4C7E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='700' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
       <div class="hero-text">
         <h1 id="name">Shimla Aktar</h1>
         <p class="intro">Final-year CSE student at BRAC University, working on medical image analysis — MRI, X-ray and ultrasound — with a focus on fair, reliable evaluation.</p>
-        <p class="where">Dhaka, Bangladesh · Applying for MSc/PhD, Fall 2027</p>
+        <p class="where">Dhaka, Bangladesh · Prospective MSc/PhD student</p>
         <div class="btns">
           <a class="btn" href="cv.html">View CV</a>
           <a class="btn secondary" href="research.html">Research</a>
@@ -56,20 +56,25 @@
         </div>
       </div>
       <div class="hero-visual">
-        <canvas class="volume" aria-hidden="true"></canvas>
-        <figure class="photo">
-          <img src="assets/profile.jpg" alt="Portrait of Shimla Aktar" width="600" height="750" onerror="this.parentElement.classList.add('empty')">
-          <figcaption class="photo-empty"><span class="todo">Add photo: assets/profile.jpg</span></figcaption>
-        </figure>
+        <canvas class="morph" aria-hidden="true"></canvas>
+        <div class="morph-controls" hidden>
+          <div class="morph-chips" role="group" aria-label="Imaging type shown in the illustration">
+            <button type="button" class="morph-chip" aria-pressed="true">MRI</button>
+            <button type="button" class="morph-chip" aria-pressed="false">Chest X-ray</button>
+            <button type="button" class="morph-chip" aria-pressed="false">Ultrasound</button>
+          </div>
+          <p class="morph-note">An illustration of the imaging types I work with, not real patient data.</p>
+        </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="about">
       <h2 id="about">About</h2>
       <div class="prose">
+        <img class="about-photo" src="assets/profile.jpg" alt="Portrait of Shimla Aktar" width="160" height="160">
         <p>I am a final-year Computer Science and Engineering student at BRAC University in Dhaka, Bangladesh. I will finish my B.Sc. in January 2027.</p>
         <p>My work sits where medical imaging meets machine learning. I care most about one question: does a model really help, once the evaluation is fair? In my thesis, I tested whether structural brain MRI predicts mental health symptoms in young people better than age and sex alone. I also work on breast ultrasound and chest X-ray, with a focus on data leakage, external testing and calibration.</p>
-        <p>I am applying for research-based graduate programs (MSc and PhD) starting Fall 2027. I want to keep working on biomedical imaging, especially MRI for mental health, X-ray and ultrasound.</p>
+        <p>I am a prospective MSc/PhD student in a research-based program. I want to keep working on biomedical imaging, especially MRI for mental health, X-ray and ultrasound.</p>
       </div>
     </section>
 
@@ -99,7 +104,7 @@
         <li>Finishing my undergraduate thesis on structural MRI and youth mental health (defense: January 2027)</li>
         <li>Writing a paper on leakage-aware evaluation for breast ultrasound</li>
         <li>Submitted a full paper to MIDL 2027 on rare and unseen chest X-ray findings (under review)</li>
-        <li>Applying for MSc/PhD programs for Fall 2027</li>
+        <li>Looking for research-based MSc/PhD opportunities</li>
       </ul>
     </section>
 
@@ -136,6 +141,6 @@
     </div>
   </footer>
   <script src="js/main.js"></script>
-  <script src="js/volume.js" defer></script>
+  <script src="js/hero3d.js" defer></script>
 </body>
 </html>
