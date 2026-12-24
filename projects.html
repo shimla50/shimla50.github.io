@@ -59,13 +59,21 @@
         <p class="more"><a href="https://github.com/shimla50/cse428-pet-unet">View on GitHub →</a></p>
       </article>
       <article class="card">
-        <span class="badge">Ongoing group project</span>
-        <h2>MediFind – Pharmacy Locator and Medicine Availability System</h2>
-        <p class="meta">CSE471 Systems Analysis and Design · Group 04 · November 2026 – present</p>
-        <p>A Laravel + MySQL web app that helps people in Bangladesh find which nearby pharmacy has the medicines they need, see the pharmacy on a map and get a route to it.</p>
+        <h2>MediFind – Pharmacy Medicine Finder for Dhaka</h2>
+        <p class="meta">CSE471 Systems Analysis and Design · Fall 2026 · Group 4, team of four · Deployed on Cloudflare</p>
+        <p>A Laravel and MySQL web app for Dhaka. Customers search medicines, see which participating pharmacies have them in stock, compare prices, check opening hours, get directions and request pickup, without visiting several shops. It has four roles (customer, pharmacy owner, MediFind staff and admin), checked on the server. All external API calls run on the server, so API keys never reach the browser.</p>
         <p><strong>My part:</strong></p>
-        <ul><li>Designed the full database: 28 migrations covering pharmacies, branches, opening hours, medicines and generics, inventory batches, stock movements, pickup requests and reservations, and notifications, plus seed data and a MySQL schema export</li><li>Wrote Eloquent models for all MediFind tables</li><li>Built the pharmacy location and route finder: address geocoding with OpenStreetMap Nominatim, driving routes with OpenRouteService, and a Leaflet map</li><li>Built the pharmacy branch map that marks verified and unverified locations</li><li>Added rate limiting on the route API and PHPUnit tests for the route service and map page</li></ul>
-        <ul class="tags" aria-label="Tags"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Leaflet</li><li>OpenStreetMap</li><li>REST API</li><li>PHPUnit</li></ul>
+        <ul>
+          <li>Designed the database: the core migrations for pharmacies, branches, opening hours, medicines and generics, inventory batches, stock movements and pickup requests, plus Eloquent models for all MediFind tables and a MySQL schema export</li>
+          <li>Built the route finder with OpenRouteService: distance and travel time for car, bicycle and walking, worked out on the server. If the route service fails, the page still shows the pharmacy location and map links</li>
+          <li>Built the pharmacy branch map with Leaflet and OpenStreetMap: verified pins in green and unverified in orange, with search, a verification filter, Near me and directions links</li>
+          <li>Built the participating pharmacy directory: only approved branches, with address, contact details, opening hours and an open-now status in Bangladesh time</li>
+          <li>Built medicine search filters for stock freshness, opening hours and confirmation status. Old stock is labelled Unconfirmed, and the admin sets the freshness limit without changing any stock record</li>
+          <li>Built the shared site design and login system: one header, footer and colour scheme for every page, sign-up and login with email or phone, email verification, password reset, role dashboards, admin staff management with multi-branch assignment, and a branch switcher for staff</li>
+          <li>Added rate limiting on the route API and tests for the route service and map page</li>
+        </ul>
+        <p class="small muted">Team: Raiyan Mohammad Safwan, Ohidul Hossain, Sanowar Hossen and Shimla Aktar</p>
+        <ul class="tags" aria-label="Tags"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Blade</li><li>JavaScript</li><li>Leaflet</li><li>OpenStreetMap</li><li>OpenRouteService</li><li>REST API</li></ul>
         <p class="more"><a href="https://github.com/RaiyanSafwan/MediFind" target="_blank" rel="noopener">View on GitHub →</a></p>
       </article>
       <article class="card">
