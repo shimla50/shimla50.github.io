@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript. No build step, no install. Open `index.html` in 
 | `research/breast-ultrasound.html` | Breast ultrasound across hospitals |
 | `research/chest-xray.html` | Rare and unseen chest X-ray findings (no result numbers until submission) |
 | `research/vae-music.html` | VAE clustering of hybrid-language music |
-| `publications.html` | Manuscripts in preparation |
+| `publications.html` | Manuscripts under review and in preparation |
 | `projects.html` | Course and software projects |
 | `cv.html` | Embedded CV PDF, download button, education, skills, honors, references |
 | `404.html` | Page not found |

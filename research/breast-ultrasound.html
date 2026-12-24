@@ -6,15 +6,22 @@
   <title>Breast ultrasound across hospitals · Shimla Aktar</title>
   <meta name="description" content="Does lesion segmentation help breast cancer classification on hospitals the model has never seen? A leakage-aware study on 4,521 images from 5 public datasets.">
   <meta name="author" content="Shimla Aktar">
+  <link rel="canonical" href="https://shimla50.github.io/research/breast-ultrasound.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shimla Aktar">
   <meta property="og:title" content="Breast ultrasound across hospitals · Shimla Aktar">
   <meta property="og:description" content="Does lesion segmentation help breast cancer classification on hospitals the model has never seen? A leakage-aware study on 4,521 images from 5 public datasets.">
   <meta property="og:url" content="https://shimla50.github.io/research/breast-ultrasound.html">
-  <meta property="og:image" content="https://shimla50.github.io/assets/profile.jpg">
-  <meta property="og:image:alt" content="Portrait of Shimla Aktar">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://shimla50.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shimla Aktar · Medical image analysis and machine learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Breast ultrasound across hospitals · Shimla Aktar">
+  <meta name="twitter:description" content="Does lesion segmentation help breast cancer classification on hospitals the model has never seen? A leakage-aware study on 4,521 images from 5 public datasets.">
+  <meta name="twitter:image" content="https://shimla50.github.io/assets/og-image.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B4C7E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='700' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
@@ -73,16 +80,17 @@
           <h2>Method</h2>
           <ul>
             <li>U-Net with a ResNet-34 encoder</li>
-            <li>4 matched training arms (single-task and multi-task) × 3 random seeds</li>
+            <li>6 matched classification arms (5 that can be deployed, and 1 oracle that uses the ground-truth lesion mask at test time) plus a segmentation-only reference, each trained with 3 random seeds</li>
             <li>Evaluation: patient-clustered paired bootstrap, Holm correction, calibration (ECE, NLL) and operating-point transfer</li>
           </ul>
         </section>
         <section>
           <h2>Results so far</h2>
           <ul>
-            <li>External AUROC 0.84–0.87; Dice 0.73–0.80</li>
+            <li>Pooled external AUROC 0.86–0.89 for the deployable models (0.91 with the oracle mask); Dice 0.73–0.80</li>
             <li>With leakage-free data and strong baselines, joint training gave no statistically significant gain in classification.</li>
-            <li>Thresholds chosen in-domain transferred poorly to new hospitals: specificity was 0.53–0.64 at 90% sensitivity.</li>
+            <li>With the threshold set for 90% sensitivity on validation, specificity fell from 0.83–0.88 internally to 0.54–0.70 on BrEaST, the most shifted hospital.</li>
+            <li>Sensitivity also fell below the 90% target on new hospitals for some models.</li>
           </ul>
         </section>
       </article>

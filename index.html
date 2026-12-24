@@ -6,15 +6,22 @@
   <title>Shimla Aktar · Medical image analysis and machine learning</title>
   <meta name="description" content="Shimla Aktar: CSE undergraduate at BRAC University · Medical image analysis · Neuroimaging and machine learning for mental health. Applying for MSc/PhD programs for Fall 2027.">
   <meta name="author" content="Shimla Aktar">
+  <link rel="canonical" href="https://shimla50.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shimla Aktar">
   <meta property="og:title" content="Shimla Aktar · Medical image analysis and machine learning">
   <meta property="og:description" content="Shimla Aktar: CSE undergraduate at BRAC University · Medical image analysis · Neuroimaging and machine learning for mental health. Applying for MSc/PhD programs for Fall 2027.">
   <meta property="og:url" content="https://shimla50.github.io/">
-  <meta property="og:image" content="https://shimla50.github.io/assets/profile.jpg">
-  <meta property="og:image:alt" content="Portrait of Shimla Aktar">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://shimla50.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shimla Aktar · Medical image analysis and machine learning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shimla Aktar · Medical image analysis and machine learning">
+  <meta name="twitter:description" content="Shimla Aktar: CSE undergraduate at BRAC University · Medical image analysis · Neuroimaging and machine learning for mental health. Applying for MSc/PhD programs for Fall 2027.">
+  <meta name="twitter:image" content="https://shimla50.github.io/assets/og-image.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B4C7E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='700' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
@@ -48,10 +55,13 @@
           <a class="btn secondary" href="mailto:shimlasnigdha@gmail.com">Email me</a>
         </div>
       </div>
-      <figure class="photo">
-        <img src="assets/profile.jpg" alt="Portrait of Shimla Aktar" width="600" height="750" onerror="this.parentElement.classList.add('empty')">
-        <figcaption class="photo-empty"><span class="todo">Add photo: assets/profile.jpg</span></figcaption>
-      </figure>
+      <div class="hero-visual">
+        <canvas class="volume" aria-hidden="true"></canvas>
+        <figure class="photo">
+          <img src="assets/profile.jpg" alt="Portrait of Shimla Aktar" width="600" height="750" onerror="this.parentElement.classList.add('empty')">
+          <figcaption class="photo-empty"><span class="todo">Add photo: assets/profile.jpg</span></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="about">
@@ -61,6 +71,16 @@
         <p>My work sits where medical imaging meets machine learning. I care most about one question: does a model really help, once the evaluation is fair? In my thesis, I tested whether structural brain MRI predicts mental health symptoms in young people better than age and sex alone. I also work on breast ultrasound and chest X-ray, with a focus on data leakage, external testing and calibration.</p>
         <p>I am applying for research-based graduate programs (MSc and PhD) starting Fall 2027. I want to keep working on biomedical imaging, especially MRI for mental health, X-ray and ultrasound.</p>
       </div>
+    </section>
+
+    <section class="section" aria-labelledby="glance">
+      <h2 id="glance">Research at a glance</h2>
+      <ul class="stats">
+        <li><a class="card stat" href="research/thesis-mri.html"><span class="stat-num" data-count="2133">2,133</span><span class="stat-label">youths' brain MRI in my thesis</span></a></li>
+        <li><a class="card stat" href="research/breast-ultrasound.html"><span class="stat-num" data-count="4521">4,521</span><span class="stat-label">breast ultrasound images from 5 countries</span></a></li>
+        <li><a class="card stat" href="research/chest-xray.html"><span class="stat-num" data-count="112120">112,120</span><span class="stat-label">chest X-rays in the MIDL 2027 study</span></a></li>
+        <li><a class="card stat" href="research/breast-ultrasound.html"><span class="stat-num" data-count="285">285</span><span class="stat-label">duplicate image pairs found in public ultrasound data</span></a></li>
+      </ul>
     </section>
 
     <section class="section" aria-labelledby="interests">
@@ -78,7 +98,7 @@
       <ul class="list">
         <li>Finishing my undergraduate thesis on structural MRI and youth mental health (defense: January 2027)</li>
         <li>Writing a paper on leakage-aware evaluation for breast ultrasound</li>
-        <li>Running a controlled study on rare and unseen chest X-ray findings</li>
+        <li>Submitted a full paper to MIDL 2027 on rare and unseen chest X-ray findings (under review)</li>
         <li>Applying for MSc/PhD programs for Fall 2027</li>
       </ul>
     </section>
@@ -116,5 +136,6 @@
     </div>
   </footer>
   <script src="js/main.js"></script>
+  <script src="js/volume.js" defer></script>
 </body>
 </html>
