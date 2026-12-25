@@ -72,18 +72,19 @@
         </section>
         <section>
           <h2>What I compared</h2>
-          <p>Three MRI representations, each added on top of an age + sex baseline with residualized ridge regression:</p>
+          <p>Four MRI representations, each added on top of an age + sex baseline with residualized ridge regression:</p>
           <ol>
             <li>281 FreeSurfer morphometric features</li>
             <li>Frozen ImageNet ResNet18 embeddings</li>
             <li>A 3D self-supervised masked-reconstruction model that I trained from scratch</li>
+            <li>A public pretrained 3D brain model (3D-Neuro-SimCLR), used frozen</li>
           </ol>
         </section>
         <section>
           <h2>How I evaluated</h2>
           <ul>
             <li>5×5 repeated cross-validation</li>
-            <li>A held-out test set</li>
+            <li>A held-out test set, and a second separate 80/20 split (426 test participants)</li>
             <li>Paired bootstrap confidence intervals</li>
             <li>Leave-one-site-out validation</li>
             <li>Equivalence testing</li>
@@ -92,19 +93,18 @@
         <section>
           <h2>What I found</h2>
           <ul>
-            <li>MRI added no measurable signal. Test R² was 0.032–0.036 with MRI, against 0.037 for age and sex alone (MAE ≈ 0.85).</li>
-            <li>Every extra effect from MRI was statistically smaller than a small effect (f² = 0.02).</li>
-            <li>To check that the pipeline works, I ran a positive control: predicting age from MRI. It reached R² = 0.71.</li>
-            <li>I audited the model explanations for stability, faithfulness and target randomization. They were stable but not faithful.</li>
+            <li>No MRI representation gave a reproducible gain over age and sex. On the test set, R² was 0.025–0.036 across the four MRI representations, against 0.037 for age and sex alone.</li>
+            <li>In cross-validation, all 12 MRI-versus-baseline comparisons were equivalent to no change (f² margin 0.02).</li>
+            <li>On the separate 80/20 split, 6 of 8 comparisons were equivalent. The other 2 could not be shown equivalent because MRI might be worse.</li>
+            <li>A small gain on the validation set did not repeat in any other evaluation.</li>
+            <li>Positive controls showed the pipeline works: it predicted age with r = 0.81–0.87 and scan site with balanced accuracy 0.73–0.74 (chance 0.25).</li>
+            <li>Simulations showed that an MRI effect of f² ≈ 0.10 would have been found in 94–100% of runs. Moderate effects are ruled out, but a small effect around f² = 0.02 cannot be ruled out.</li>
+            <li>The explanations were stable across refits (FreeSurfer sign consistency 0.96, SSL map Spearman 0.94) but did not pass faithfulness checks.</li>
           </ul>
         </section>
         <section>
           <h2>Why it matters</h2>
           <p>A null result is still a result. It shows how easy it is to overclaim when a study has no strong baseline. It also shows why we should test equivalence, not only significance.</p>
-        </section>
-        <section>
-          <h2>Ongoing work</h2>
-          <p>Comparing with a public pretrained 3D brain model (3D-Neuro-SimCLR).</p>
         </section>
       </article>
       <aside class="facts" aria-label="Project facts">

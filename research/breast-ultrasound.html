@@ -72,7 +72,7 @@
           <ul>
             <li>I designed a near-duplicate audit: image-correlation screening, then visual review.</li>
             <li>It found 285 duplicate pairs and 9 groups with conflicting labels.</li>
-            <li>It removed about 20% of the widely used BUSI dataset as train–test leakage.</li>
+            <li>It removed 195 images (about 25%) of the widely used BUSI dataset as train–test leakage.</li>
             <li>Data checks also caught a silent mask-encoding error that would have emptied every lesion mask in one dataset.</li>
           </ul>
         </section>
@@ -91,6 +91,9 @@
             <li>With leakage-free data and strong baselines, joint training gave no statistically significant gain in classification.</li>
             <li>With the threshold set for 90% sensitivity on validation, specificity fell from 0.83–0.88 internally to 0.54–0.70 on BrEaST, the most shifted hospital.</li>
             <li>Sensitivity also fell below the 90% target on new hospitals for some models.</li>
+            <li>After Holm correction, only the oracle model, which crops the lesion with the ground-truth mask, dropped significantly less on new hospitals than the classification-only baseline.</li>
+            <li>The specificity drop came mainly from worse ranking of cases, not only from the threshold. Re-setting the threshold with 40 local images did not bring specificity back.</li>
+            <li>Part of the oracle advantage comes from missed lesions: the predicted-mask model sometimes boxed the wrong area. The pooled external AUROC gap between the predicted-mask and ground-truth-mask models was 0.024.</li>
           </ul>
         </section>
       </article>

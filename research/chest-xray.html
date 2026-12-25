@@ -56,7 +56,7 @@
       <article>
         <section>
           <h2>My role</h2>
-          <p>First author in a five-member team. All five members contributed equally.</p>
+          <p>Co-first author. I am one of five authors who contributed equally, in a team of seven authors.</p>
         </section>
         <section>
           <h2>The question</h2>
@@ -65,15 +65,25 @@
         <section>
           <h2>Design</h2>
           <ul>
-            <li>A controlled factorial study on the NIH-CXR-LT benchmark (112,120 images, 20 classes)</li>
-            <li>Frozen encoders: ResNet50, DenseNet121, DINOv2, TorchXRayVision, CLIP, BiomedCLIP</li>
-            <li>5 long-tail losses × 3 seeds</li>
-            <li>Zero-shot recognition of 6 unseen classes with prompt ensembles and label-free calibration</li>
+            <li>A controlled factorial study on the NIH-CXR-LT benchmark (112,120 images, 20 findings, 7 of them rare)</li>
+            <li>5 frozen encoders (ResNet50, DenseNet121, DINOv2, CLIP, BiomedCLIP) × 2 heads (linear, MLP) × 5 losses × 3 seeds = 150 runs</li>
+            <li>Losses: BCE, weighted BCE, focal, asymmetric (ASL) and logit-adjusted</li>
+            <li>Zero-shot recognition of 6 findings held out entirely from training, comparing prompt engineering with an adapter trained only on seen findings</li>
+            <li>External test on the IU X-ray set (17 findings)</li>
           </ul>
         </section>
         <section>
           <h2>Evaluation</h2>
           <p>Patient-level bootstrap confidence intervals, plus subgroup analysis by sex, age and X-ray view.</p>
+        </section>
+        <section>
+          <h2>Key findings</h2>
+          <ul>
+            <li>The encoder matters most. DINOv2 was the only encoder that beat an ImageNet DenseNet121 baseline both on all findings and on the 7 rare findings.</li>
+            <li>The choice of loss changed mean mAP by at most 0.006, and all losses reached the same macro F1 once thresholds were tuned per class.</li>
+            <li>Per-class Platt scaling lowered the expected calibration error from up to 0.38 to 0.015.</li>
+            <li>For unseen findings, prompt engineering gave no gain. An adapter trained only on seen findings raised BiomedCLIP AUROC from 0.69 to 0.76.</li>
+          </ul>
         </section>
       </article>
       <aside class="facts" aria-label="Project facts">

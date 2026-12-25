@@ -184,3 +184,5 @@ a.card:hover,a.card:focus-visible,.grid>article.card:hover,.grid>article.card:fo
 /* Projects page: one column, bullet lists inside cards */
 .grid.one{grid-template-columns:1fr;max-width:52em}
 .card ul:not(.tags){padding-left:22px;display:grid;gap:6px;font-size:16px}
+
+@media print{.reveal,.card.reveal,.grid>article.card.reveal{opacity:1!important;transform:none!important}}
